@@ -38,18 +38,18 @@ This tutorial illustrates one possible combination of Domain-Driven Design (DDD)
 
 ### Mapping to DDD and Ports & Adapters
 
-| Component                   | Responsibility                                                                  | Classification                              |
-|-----------------------------|---------------------------------------------------------------------------------|---------------------------------------------|
-| `Book`                      | Enforces book stock rules and produces `BookSoldOut` when the last copy is sold | Domain aggregate                            |
-| `ISBN13`                    | Identifies a book                                                               | Domain value object                         |
-| `BookEvent`                 | Describes meaningful occurrences in the bookstore domain                        | Domain event                                |
-| `BookNotInStockException`   | Signals a domain rule violation                                                 | Domain exception                            |
-| `BookRepository`            | Provides domain-oriented access to books                                        | Repository interface in the domain          |
-| `BookStoreService`          | Coordinates use cases such as adding stock and selling books                    | Application service                         |
-| `DomainEventSender`     | Allows application code to publish and subscribe to domain events               | Application port (outbound for publication) |
-| `DomainEventSenderImpl` | Distributes domain events synchronously to registered subscribers               | Infrastructure driven adapter               |
-| `IntegrationEventSender`    | Sends events through the configured messaging infrastructure                    | Infrastructure driven adapter               |
-| `ReferenceLibrary`          | Seeds a hardcoded list of books at startup                                      | Bootstrap / sample-data component           |
+| Component                 | Responsibility                                                                  | Classification                              |
+|---------------------------|---------------------------------------------------------------------------------|---------------------------------------------|
+| `Book`                    | Enforces book stock rules and produces `BookSoldOut` when the last copy is sold | Domain aggregate                            |
+| `ISBN13`                  | Identifies a book                                                               | Domain value object                         |
+| `BookEvent`               | Describes meaningful occurrences in the bookstore domain                        | Domain event                                |
+| `BookNotInStockException` | Signals a domain rule violation                                                 | Domain exception                            |
+| `BookRepository`          | Provides domain-oriented access to books                                        | Repository interface in the domain          |
+| `BookStoreService`        | Coordinates use cases such as adding stock and selling books                    | Application service                         |
+| `DomainEventSender`       | Allows application code to publish and subscribe to domain events               | Application port (outbound for publication) |
+| `DomainEventSenderImpl`   | Distributes domain events synchronously to registered subscribers               | Infrastructure driven adapter               |
+| `IntegrationEventSender`  | Sends events through the configured messaging infrastructure                    | Infrastructure driven adapter               |
+| `ReferenceLibrary`        | Seeds a hardcoded list of books at startup                                      | Bootstrap / sample-data component           |
 
 A **Domain Service** is appropriate only when genuine domain behavior does not naturally belong to an aggregate or value object. This example does not require one. In particular, a dispatcher is not a Domain Service simply because it handles Domain Events.
 
